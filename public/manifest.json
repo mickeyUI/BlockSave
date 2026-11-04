@@ -10,7 +10,8 @@
   },
   "permissions": [
     "storage",
-    "sidePanel"
+    "sidePanel",
+    "tabs"
   ],
   "side_panel": {
     "default_path": "index.html"
@@ -18,7 +19,11 @@
   "action": {
     "default_title": "Open Blocksave"
   },
+  "omnibox": {
+    "keyword": "bs"
+  },
   "background": {
-    "service_worker": "background.js"
+    "service_worker": "background.js",
+    "type": "module"
   }
 }
