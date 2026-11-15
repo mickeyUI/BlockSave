@@ -59,4 +59,14 @@ export async function saveStoredLinks(links) {
   return storage.set({ blocksave_links: links });
 }
 
+export async function getStoredNotes() {
+  const data = await storage.get(["blocksave_notes"]);
+  return data.blocksave_notes || null;
+}
+
+export async function saveStoredNotes(notes) {
+  return storage.set({ blocksave_notes: notes });
+}
+
 export default storage;
+

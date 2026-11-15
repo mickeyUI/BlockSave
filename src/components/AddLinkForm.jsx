@@ -6,6 +6,7 @@ export default function AddLinkForm({
   onChangeUrl,
   titleInput,
   onChangeTitle,
+  onFillCurrentTab,
   onSubmit,
   onClose,
 }) {
@@ -29,9 +30,21 @@ export default function AddLinkForm({
       </div>
 
       <div>
-        <label className="block text-[11px] text-neutral-400 uppercase font-mono mb-1">
-          URL <span className="text-neutral-500">*</span>
-        </label>
+        <div className="flex items-center justify-between mb-1">
+          <label className="block text-[11px] text-neutral-400 uppercase font-mono">
+            URL <span className="text-neutral-500">*</span>
+          </label>
+          {onFillCurrentTab && (
+            <button
+              type="button"
+              onClick={onFillCurrentTab}
+              className="text-[10px] text-neutral-400 hover:text-white cursor-pointer transition-colors"
+              title="Auto-fill with current tab URL and title"
+            >
+              Use current tab
+            </button>
+          )}
+        </div>
         <input
           type="text"
           autoFocus
